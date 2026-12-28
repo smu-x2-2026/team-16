@@ -9,13 +9,11 @@
 ## 조원과 역할
 | GitHub 아이디 | 역할 | 맡은 기능 |
 |---|---|---|
-| 
-JJaewooooooon
- | 팀장·기획 |  |
-|  | 기획 |  |
-|  | UI |  |
-|  | 로직 |  |
-|  | 로직 |  |
+|JJaewooooooon| 팀장·기획 |  |
+|JJaewooooooon| 기획 |  |
+|JJaewooooooon| UI |  |
+|JJaewooooooon| 로직 |  |
+|JJaewooooooon| 로직 |  |
 
 > 실명·연락처는 적지 않습니다(GitHub 아이디만).
 
