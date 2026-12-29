@@ -191,7 +191,7 @@ function BigEditor({ data, wide, tab, onTab, big, onBig, picked, onPick }: Pick<
   );
   const eye = (id: WidgetId) => (
     <label className="flex min-h-8 min-w-0 flex-1 items-center gap-2">
-      <input type="checkbox" className="size-4 accent-(--accent-ink)" checked={!hidden.includes(id)} onChange={(e) => setHidden(id, e.target.checked)} />
+      <input type="checkbox" className="check" checked={!hidden.includes(id)} onChange={(e) => setHidden(id, e.target.checked)} />
       <span className="truncate">{WIDGETS[id].name}</span>
     </label>
   );
@@ -389,7 +389,7 @@ function BigEditor({ data, wide, tab, onTab, big, onBig, picked, onPick }: Pick<
                 onChange={(e) => setStyle({ glass: BIG.card.glassMin + BIG.card.glassMax - Number(e.target.value) })} />
             )}
             <label className="flex min-h-8 items-center gap-2">
-              <input type="checkbox" className="size-4 accent-(--accent-ink)" checked={styleNow.border} onChange={(e) => setStyle({ border: e.target.checked })} />
+              <input type="checkbox" className="check" checked={styleNow.border} onChange={(e) => setStyle({ border: e.target.checked })} />
               테두리 보이기
             </label>
             {hasOwn && <button className="btn self-start" onClick={() => onBig({ ...big, card: unstyle(big.card, spot) })}>이 칸을 모든 칸과 같게</button>}

@@ -19,6 +19,7 @@ import { closeToast, demoNow, notify, pickDate, retrySave, SAVE_FAILED, undo, up
 import Side from "./big/Side";
 import { StickerBoard, Stickers, type Board } from "./big/Stickers";
 import CustomizePanel, { type CustomView } from "./CustomizePanel";
+import HistoryDialog from "./HistoryDialog";
 import Icon from "./Icon";
 import Notice from "./Notice";
 import SettingsDialog from "./SettingsDialog";
@@ -99,6 +100,7 @@ function Loaded({ snap }: { snap: Snapshot }) {
   const wide = useMedia("(min-width: 1040px)");
   const [panel, setPanel] = useState(false);
   const [dialog, setDialog] = useState(false);
+  const [past, setPast] = useState(false);
   const [mini, setMini] = useState<HTMLElement | null>(null);
   // 큰 화면의 글꼴. 작은 창의 글꼴과는 따로 고른다.
   const fontFamily = useFontFamily(settings.font, settings.skin);
@@ -171,7 +173,8 @@ function Loaded({ snap }: { snap: Snapshot }) {
   );
   const extras = (
     <>
-      {dialog && <SettingsDialog data={data} onClose={() => setDialog(false)} />}
+      {dialog && <SettingsDialog data={data} onClose={() => setDialog(false)} onHistory={() => { setDialog(false); setPast(true); }} />}
+      {past && <HistoryDialog data={data} onClose={() => setPast(false)} />}
       {toast && <Toast key={toast.id} toast={toast} />}
       {demo === "page" && (
         // 체험 화면에서 나갈 때는 화면을 새로 연다. 그래야 예시 내용이 남지 않고 내 것이 열린다.
@@ -228,6 +231,7 @@ function Loaded({ snap }: { snap: Snapshot }) {
     <footer className={`flex flex-wrap items-center justify-center gap-x-2 self-center text-[13px] text-muted ${plate}`}>
       {demo ? "체험 중에는 저장되지 않아요." : app ? "이 컴퓨터에만 저장돼요." : "이 브라우저에만 저장돼요."}
       <button className="min-h-8 font-bold text-accent-ink underline underline-offset-2" onClick={() => setDialog(true)}>파일로 내보내 두기</button>
+      <button className="min-h-8 font-bold text-accent-ink underline underline-offset-2" onClick={() => setPast(true)}>지난 기록 보기</button>
       {/* 소개 화면은 화면을 새로 열어 간다(체험 화면과 내 화면이 섞이지 않게). */}
       <button className="min-h-8 font-bold text-accent-ink underline underline-offset-2" onClick={() => reopen("/intro")}>소개와 사용법</button>
     </footer>

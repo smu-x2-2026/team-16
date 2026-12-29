@@ -39,6 +39,17 @@
   .field {
     @apply min-h-9 w-full min-w-0 rounded-[var(--btn-r,10px)] border border-edge bg-surface px-2.5 text-sm text-ink;
   }
+  /* 켜고 끄는 네모. 할 일·일정의 체크 칸(role="checkbox")과 크기와 모양을 맞춘다. 모서리는 분위기마다 --check-r로 바꾼다. */
+  .check {
+    @apply relative inline-grid size-5 shrink-0 cursor-pointer appearance-none place-items-center border-2 border-accent-ink bg-surface;
+    border-radius: var(--check-r, 6px);
+  }
+  .check:checked { background: var(--accent-ink); }
+  .check:checked::after {
+    content: ""; width: 14px; height: 14px; background: var(--surface-solid, var(--surface));
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .check:disabled { cursor: not-allowed; opacity: 0.5; }
   .empty { @apply px-3 py-6 text-center text-sm leading-relaxed text-muted; }
   .lined {
     background-image: repeating-linear-gradient(transparent 0 23px, var(--line) 23px 24px);
@@ -166,6 +177,9 @@
 [data-skin="note"] .row:nth-child(even)::after { transform: scaleX(-1); }
 [data-skin="note"] .row:hover { background: color-mix(in srgb, var(--accent2) 26%, transparent); }
 [data-skin="note"] .row .line-through { text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, var(--accent) 75%, transparent); }
+[data-skin="note"] { --check-r: 255px 14px 225px 16px / 16px 225px 14px 255px; }
+[data-skin="soft"] { --check-r: 9px; }
+[data-skin="hud"] { --check-r: 5px; }
 /* 체크 칸은 손으로 그린 네모, 다 한 것은 연필로 빗금을 칠한다 */
 [data-skin="note"] [role="checkbox"] { border-radius: 255px 14px 225px 16px / 16px 225px 14px 255px; border: 2px solid var(--accent); background: transparent; filter: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%3E%3Cfilter%20id%3D%27r%27%20x%3D%27-10%25%27%20y%3D%27-20%25%27%20width%3D%27120%25%27%20height%3D%27140%25%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.06%27%20numOctaves%3D%272%27%20seed%3D%278%27/%3E%3CfeDisplacementMap%20in%3D%27SourceGraphic%27%20scale%3D%273.5%27/%3E%3C/filter%3E%3C/svg%3E#r"); }
 [data-skin="note"] [role="checkbox"][aria-checked="true"] { background: repeating-linear-gradient(-48deg, color-mix(in srgb, var(--accent) 85%, transparent) 0 1.6px, transparent 1.6px 4px), color-mix(in srgb, var(--accent) 18%, transparent); color: var(--ink); }
@@ -449,7 +463,6 @@
 .mini-panel[data-skin="hud"][data-shape="card"][data-border="on"] { border-width: 1px !important; }
 .mini-panel[data-skin="hud"] { --mini-edge: color-mix(in srgb, var(--accent) 55%, transparent); }
 .mini-panel[data-skin="hud"][data-layer="body"][data-shape="card"] { border-color: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: 0 16px 40px rgb(0 0 0 / 0.7), 0 0 36px color-mix(in srgb, var(--accent) 16%, transparent); }
-.mini-panel[data-skin="hud"] .mini-tab, .mini-panel[data-skin="hud"] .mini-btn { border-radius: 3px; }
 .mini-panel[data-skin="hud"] .row { padding-left: 26px; }
 .mini-panel[data-skin="hud"] .row::before { left: 4px; top: 50%; margin-top: -5px; }
 .mini-panel[data-skin="hud"] .row-now { background: var(--lit); border: 1px solid var(--accent); box-shadow: var(--glow); }

@@ -30,7 +30,7 @@ const DATE_MIN = 10.5;
 const shortDate = (key: string) => { const [, m, d] = key.split("-").map(Number); return `${m}/${d} ${formatDate(key).slice(-3, -2)}`; };
 const INK_DARK = "#20242b";
 const INK_LIGHT = "#f4f6fa";
-const BUTTON_RADIUS = { soft: ["10px", "6px", "8px"], circle: ["999px", "999px", "999px"], square: ["3px", "2px", "3px"] } as const;
+const BUTTON_RADIUS = { soft: ["10px", "6px", "10px"], circle: ["999px", "999px", "999px"], square: ["3px", "2px", "3px"] } as const;
 
 const setPinned = (pinned: boolean) =>
   update((d) => ({ ...d, settings: { ...d.settings, mini: { ...d.settings.mini, pinned } } }));

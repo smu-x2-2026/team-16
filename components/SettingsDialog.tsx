@@ -11,7 +11,7 @@ import Notice from "./Notice";
 const summary = (d: AppData) =>
   `할 일 ${d.todos.length + d.rules.length}개, 일정 ${d.schedule.length}개, 메모 ${d.memos.length}개, D-day ${d.ddays.length}개`;
 
-export default function SettingsDialog({ data, onClose }: { data: AppData; onClose: () => void }) {
+export default function SettingsDialog({ data, onClose, onHistory }: { data: AppData; onClose: () => void; onHistory: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const [incoming, setIncoming] = useState<AppData | null>(null);
@@ -83,6 +83,11 @@ export default function SettingsDialog({ data, onClose }: { data: AppData; onClo
               </div>
             </div>
           )}
+        </section>
+        <section className="flex flex-col gap-2">
+          <h3 className="font-bold">지난 기록</h3>
+          <p>지우거나 정리한 것을 다시 볼 수 있어요.</p>
+          <button className="btn self-start" onClick={onHistory}>지난 기록 보기</button>
         </section>
         <section className="flex flex-col gap-2">
           <h3 className="font-bold">바탕화면 아이콘으로 열기</h3>

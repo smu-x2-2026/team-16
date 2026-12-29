@@ -11,7 +11,7 @@ import themes from "@/data/themes.json";
 import { isDateKey, isTime, toMinutes, weekday } from "./date";
 import { isHex, isReadable } from "./color";
 import { defaultLayout, tidy, WIDGET_IDS } from "./layout";
-import type { AppData, BigAnchor, BigLook, BigPreset, BigSettings, BigSticker, CardShape, CardSpot, CardStyle, Dday, Skin, FontChoice, LayoutItem, Memo, MiniButton, MiniButtonLook, MiniDesign, MiniPanelLook, MiniPlace, MiniPreset, MiniSettings, MiniSticker, MiniTab, MiniTextLook, RepeatRule, ScheduleItem, Settings, SkinLook, Theme, Todo, WidgetId } from "./types";
+import type { AppData, BigAnchor, BigLook, BigPreset, BigSettings, BigSticker, CardShape, CardSpot, CardStyle, Dday, Skin, FontChoice, LayoutItem, Memo, MiniButton, MiniButtonLook, MiniDesign, MiniPanelLook, MiniPlace, MiniPreset, MiniSettings, MiniSticker, MiniTab, MiniTextLook, RepeatRule, ScheduleItem, Settings, SkinLook, Theme, Todo, WidgetId, PastItem } from "./types";
 
 export const STORAGE_KEY = "deskmate:v1";
 const BROKEN_KEY = "deskmate:broken";
@@ -67,7 +67,7 @@ export function freshLook(id: Skin, side?: WidgetId[]): SkinLook {
 
 export function emptyData(): AppData {
   return {
-    version: 1, todos: [], rules: [], schedule: [], memos: [], ddays: [],
+    version: 1, todos: [], rules: [], schedule: [], memos: [], ddays: [], history: [],
     settings: {
       motto: defaults.motto, goalTime: defaults.goalTime, lined: false, sticker: null, font: emptyFont(), mini: emptyMini(), miniPresets: [],
       ...firstLook(), bigPresets: [],
@@ -445,11 +445,19 @@ function readSettings(v: unknown): Settings {
   };
 }
 
+const KINDS = ["todo", "schedule", "memo", "dday"] as const;
+function readPast(o: Obj): PastItem | null {
+  const kind = KINDS.find((k) => k === o.kind);
+  const text = str(o.text);
+  if (!kind || !text.trim()) return null;
+  return { id: str(o.id) || newId(), kind, text, date: isDateKey(o.date) ? o.date : null, done: o.done === true, at: typeof o.at === "number" && Number.isFinite(o.at) ? o.at : 0 };
+}
+
 function readData(o: Obj): AppData {
   return {
     version: 1,
     todos: list(o.todos, readTodo), rules: list(o.rules, readRule), schedule: list(o.schedule, readSchedule),
-    memos: list(o.memos, readMemo), ddays: list(o.ddays, readDday), settings: readSettings(o.settings),
+    memos: list(o.memos, readMemo), ddays: list(o.ddays, readDday), history: list(o.history, readPast).slice(0, defaults.history.max), settings: readSettings(o.settings),
   };
 }
 

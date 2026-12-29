@@ -9,7 +9,7 @@ const KEYS: [CalcKey, string, string?][] = [
   ["1", "1"], ["2", "2"], ["3", "3"], ["+", "+", "더하기"],
   ["0", "0"], [".", ".", "점"], ["=", "=", "계산"],
 ];
-const SIGN = { "+": "+", "-": "−", "*": "×", "/": "÷" } as const;
+const SIGN: Record<string, string> = { "+": "+", "-": "−", "*": "×", "/": "÷" };
 const FROM_KEYBOARD: Record<string, CalcKey> = { Backspace: "back", Escape: "C", Delete: "C" };
 
 export default function CalcWidget() {
@@ -24,7 +24,8 @@ export default function CalcWidget() {
   return (
     <div className="flex h-full flex-col gap-2" onKeyDown={onKey}>
       <div className="shrink-0 rounded-xl bg-soft px-3 py-1.5 text-right" role="status">
-        <div className="h-4 text-xs text-muted tabular-nums">{calc.op && `${calc.prev} ${SIGN[calc.op]}`}</div>
+        {/* 식이 길면 방금 누른 뒤쪽이 보이게 한다 */}
+        <div className="flex h-4 justify-end overflow-hidden text-xs whitespace-nowrap text-muted tabular-nums"><span>{calc.parts.map((p) => SIGN[p] ?? p).join(" ")}</span></div>
         <div className={`overflow-x-auto whitespace-nowrap font-bold tabular-nums ${calc.current.length > 11 ? "text-base leading-8" : "text-2xl"}`}>{calc.current}</div>
       </div>
       <div className="grid min-h-0 flex-1 auto-rows-fr grid-cols-4 gap-1">

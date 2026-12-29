@@ -2,6 +2,7 @@
   "motto": "작은 일도 해낸 거야, 대단해!",
   "goalTime": "18:00",
   "minContrast": 4.5,
+  "history": { "max": 200, "textMax": 5000 },
   "limits": { "title": 200, "place": 100, "dday": 100, "yearMin": 1900, "yearMax": 2199 },
   "timeline": { "startHour": 8, "endHour": 22, "hourHeight": 52, "minMinutes": 30 },
   "grid": { "cols": 12, "rowHeight": 40, "gap": 12, "maxRows": 20 },

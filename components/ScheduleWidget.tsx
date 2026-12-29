@@ -2,11 +2,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import defaults from "@/data/defaults.json";
 import { checkLength, checkText, checkTimes, LIMITS } from "@/lib/check";
-import { fromMinutes, toKey, toMinutes } from "@/lib/date";
+import { fromMinutes, isDateKey, toKey, toMinutes } from "@/lib/date";
 import { hourRange, layoutBlocks } from "@/lib/timeline";
 import { newId } from "@/lib/storage";
-import { update, useNow } from "@/lib/store";
+import { discard, pickDate, update, useNow } from "@/lib/store";
 import type { AppData, ScheduleItem } from "@/lib/types";
+import { textOf, useKept } from "@/lib/useKept";
 import Icon from "./Icon";
 
 const { startHour, endHour, hourHeight, minMinutes } = defaults.timeline;
@@ -20,14 +21,31 @@ function Check({ item }: { item: ScheduleItem }) {
     update((d) => ({ ...d, schedule: d.schedule.map((s) => (s.id === item.id ? { ...s, done: !s.done } : s)) }));
   return (
     <button role="checkbox" aria-checked={item.done} aria-label={`${item.title} 완료`} onClick={toggle}
-      className={`grid size-[18px] shrink-0 place-items-center rounded border-2 border-accent-ink ${item.done ? "bg-accent-ink text-surface" : "bg-surface"}`}>
-      {item.done && <Icon name="check" size={12} />}
+      className={`grid size-5 shrink-0 place-items-center rounded-md border-2 border-accent-ink ${item.done ? "bg-accent-ink text-surface" : "bg-surface"}`}>
+      {item.done && <Icon name="check" size={14} />}
     </button>
   );
 }
 
 export default function ScheduleWidget({ data, date }: { data: AppData; date: string }) {
-  const [draft, setDraft] = useState<Draft | null>(null);
+  // 쓰다 만 일정은 새로고침해도 남는다. 어느 날에 쓰던 것인지도 함께 맡아 두었다가 그 날로 돌아간다.
+  const [kept, setKept] = useKept<{ draft: Draft; date: string } | null>("schedule", null, (v) => {
+    const d = (v as { draft?: unknown } | null)?.draft;
+    const day = textOf(v, "date");
+    if (!d || !isDateKey(day)) return null;
+    const id = textOf(d, "id");
+    const time = (name: "start" | "end") => ((d as Record<string, unknown>)[name] === null ? null : textOf(d, name));
+    return { date: day, draft: { id: data.schedule.some((s) => s.id === id) ? id : null, title: textOf(d, "title"), place: textOf(d, "place"), start: time("start"), end: time("end") } };
+  }, (v) => !v || (!v.draft.id && !v.draft.title.trim() && !v.draft.place.trim()));
+  const draft = kept?.draft ?? null;
+  const setDraft = (d: Draft | null) => setKept(d && { draft: d, date });
+  const [restored, setRestored] = useState(!!kept);
+  const back = useRef(!!kept && kept.date !== date);
+  useEffect(() => {
+    if (!kept || kept.date === date) { back.current = false; return; }
+    // 화면을 열었을 때는 쓰던 날로 돌아가고, 쓰는 중에 날짜를 옮기면 새 날짜를 맡아 둔다
+    if (back.current) pickDate(kept.date); else setKept({ ...kept, date });
+  }, [kept, date, setKept]);
   const [error, setError] = useState("");
   const now = useNow();
   const scroller = useRef<HTMLDivElement>(null);
@@ -46,7 +64,7 @@ export default function ScheduleWidget({ data, date }: { data: AppData; date: st
   useEffect(() => { targetRef.current = Math.max(0, y(target) - hourHeight); });
   useEffect(() => { scroller.current?.scrollTo({ top: targetRef.current }); }, [date]);
 
-  const open = (d: Draft) => { setError(""); setDraft(d); };
+  const open = (d: Draft) => { setError(""); setRestored(false); setDraft(d); };
   const save = (e: React.FormEvent) => {
     e.preventDefault();
     if (!draft) return;
@@ -64,7 +82,7 @@ export default function ScheduleWidget({ data, date }: { data: AppData; date: st
     setDraft(null);
   };
   const remove = (id: string) => {
-    update((d) => ({ ...d, schedule: d.schedule.filter((s) => s.id !== id) }), "일정을 지웠어요");
+    discard((d) => ({ ...d, schedule: d.schedule.filter((s) => s.id !== id) }), "일정을 지웠어요");
     setDraft(null);
   };
   return (
@@ -77,10 +95,10 @@ export default function ScheduleWidget({ data, date }: { data: AppData; date: st
       {draft && (
         <form noValidate onSubmit={save} className="pop flex flex-col gap-1.5 rounded-xl bg-soft p-2"
           onKeyDown={(e) => { if (e.key === "Escape") setDraft(null); }}>
-          <input key={draft.id ?? "new"} autoFocus className="field" aria-label="일정 제목" placeholder="일정 제목" value={draft.title}
+          <input key={draft.id ?? "new"} autoFocus={!restored} className="field" aria-label="일정 제목" placeholder="일정 제목" value={draft.title}
             onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
           <label className="flex items-center gap-1.5 text-[13px]">
-            <input type="checkbox" className="size-4 accent-(--accent-ink)" checked={draft.start === null}
+            <input type="checkbox" className="check" checked={draft.start === null}
               onChange={(e) => setDraft(e.target.checked ? { ...draft, start: null, end: null } : { ...draft, start: "10:00", end: "11:00" })} />
             하루 종일
           </label>

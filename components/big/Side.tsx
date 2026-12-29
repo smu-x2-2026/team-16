@@ -58,7 +58,9 @@ export default function Side({ data, date, now, look, onMini, miniBusy, customiz
 
   return (
     <Card spot="side" look={look} label="한눈에 보기" className="sticky top-4 z-[4] shrink-0 self-start" style={{ width: BIG.side.width }}>
-      <div className="flex max-h-[calc(100dvh/var(--zoom,1)-32px)] flex-col gap-3 overflow-y-auto p-3.5">
+      {/* 창이 낮으면 위쪽만 스크롤되고, 단추는 늘 아래에 보인다 */}
+      <div className="flex max-h-[calc(100dvh/var(--zoom,1)-32px)] flex-col">
+      <div className="flex min-h-0 flex-col gap-3 overflow-y-auto p-3.5 pb-3">
         <div className="flex flex-col items-center">
           {dial ? (
             <>
@@ -94,7 +96,8 @@ export default function Side({ data, date, now, look, onMini, miniBusy, customiz
           </div>
         ) : null)}
 
-        <div className="flex flex-wrap gap-1.5">
+      </div>
+        <div className="mx-3.5 flex shrink-0 flex-wrap gap-1.5 border-t-2 border-line pt-2.5 pb-3.5">
           {onMini && <button className="btn" onClick={onMini} disabled={miniBusy}><Icon name="window" size={16} />작은 창</button>}
           <button className={`btn ${customizing ? "btn-on" : ""}`} aria-expanded={customizing} onClick={onCustomize}><Icon name="brush" size={16} />꾸미기</button>
           <button className={`btn ${tool === "calc" ? "btn-on" : ""}`} aria-expanded={tool === "calc"} onClick={() => setTool(tool === "calc" ? null : "calc")}><Icon name="calc" size={16} />계산기</button>

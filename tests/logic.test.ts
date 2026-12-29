@@ -8,6 +8,7 @@ import { backgroundCss, BIG, clampSticker, dayStatus, hasRoom, inGrid, restyle, 
 import { contrast, fixText, isReadable, palette } from "@/lib/color";
 import { CALC_ERROR, EMPTY_CALC, press, type CalcKey } from "@/lib/calculator";
 import { allSkinAssets, assetsOf } from "@/lib/assets";
+import { HISTORY, keepPast } from "@/lib/history";
 import { checkDay, checkLength, checkText, checkTimes } from "@/lib/check";
 import { designOf, fontsInUse, emptyBig, emptyData, firstLook, freshLook, exportDesignText, exportLookText, exportText, lookOf, parseBackup, parseDesign, parseLook, THEMES, readSkin } from "@/lib/storage";
 import { bubblePath, bubbleTail, canvasOf, clampPanel, clampPlace, fitWithin, isSolidAt, looksCutout, MINI, miniLayout, miniScene, panelFromBox, panelToBox, sizeOf, snapPanel, tidyAngle, toBox, toPlace, turnStyle, untwist } from "@/lib/mini";
@@ -133,12 +134,27 @@ describe("계산기", () => {
   const run = (keys: string) => keys.split(" ").reduce((s, k) => press(s, k as CalcKey), EMPTY_CALC).current;
   it("계산이 맞다", () => {
     expect(run("0 . 1 + 0 . 2 =")).toBe("0.3");
-    expect(run("2 + 3 * 4 =")).toBe("20");
+    // 곱하기·나누기를 먼저, 같은 순위끼리는 앞에서부터(12/29 사용자가 정한 정답)
+    expect(run("2 + 3 * 4 =")).toBe("14");
+    expect(run("1 0 - 4 / 2 =")).toBe("8");
+    expect(run("2 + 3 * 4 - 6 / 2 =")).toBe("11");
+    expect(run("8 / 2 * 4 =")).toBe("16");
+    expect(run("9 - 3 - 2 =")).toBe("4");
     expect(run("5 0 %")).toBe("0.5");
   });
   it("0으로 나눈 뒤에도 이어서 쓸 수 있다", () => {
     expect(run("7 / 0 =")).toBe(CALC_ERROR);
+    expect(run("2 + 5 / 0 =")).toBe(CALC_ERROR);
+    expect(run("5 / 0 +")).toBe(CALC_ERROR);
     expect(run("7 / 0 = + 1 =")).toBe("1");
+  });
+  it("기호를 바꿔 누르거나 결과에 이어서 계산해도 맞다", () => {
+    expect(run("2 + 3 + * 4 =")).toBe("14");
+    expect(run("2 + 3 * 4 = + 1 =")).toBe("15");
+    expect(run("2 + 3 +")).toBe("5");
+    expect(run("2 + 3 *")).toBe("3");
+    expect(run("2 + =")).toBe("4");
+    expect(run("3 = 5")).toBe("35");
   });
 });
 
@@ -956,5 +972,48 @@ describe("잘못 적었을 때의 안내", () => {
     expect(checkTimes("", "11:00")).toContain("모두");
     expect(checkTimes("10:00", "")).toContain("모두");
     expect(checkTimes("15:00", "14:00")).toContain("늦어야");
+  });
+});
+
+describe("지난 기록", () => {
+  const D = "2026-12-29";
+  let n = 0;
+  const id = () => `h${++n}`;
+  const base = () => {
+    const d = emptyData();
+    d.todos = [{ id: "a", text: "끝낸 일", date: D, done: true }, { id: "b", text: "남은 일", date: D, done: false }];
+    d.rules = [{ id: "r", text: "물 마시기", repeat: "daily", startDate: "2026-12-01", endDate: null, doneDates: [D], skipDates: [] }];
+    d.memos = [{ id: "m", text: "메모", date: null, updatedAt: 1 }, { id: "e", text: "  ", date: null, updatedAt: 1 }];
+    return d;
+  };
+  it("완료 정리한 것이 남는다", () => {
+    const d = base();
+    const past = keepPast(d, clearDone(d, D), 5, id).history;
+    expect(past.map((p) => [p.text, p.done, p.date])).toEqual([["끝낸 일", true, D], ["물 마시기", true, D]]);
+  });
+  it("내일로 미룬 것은 지운 것이 아니다. 빈 메모는 남기지 않는다", () => {
+    const d = base();
+    expect(keepPast(d, postpone(d, ["b"], D, id), 5, id).history).toEqual([]);
+    expect(keepPast(d, { ...d, memos: [] }, 5, id).history.map((p) => p.text)).toEqual(["메모"]);
+  });
+  it("반복을 이 날부터 모두 지운 것도 남는다", () => {
+    const d = base();
+    expect(keepPast(d, removeTodo(d, "r", D, "forward"), 5, id).history.map((p) => p.text)).toEqual(["물 마시기"]);
+  });
+  it("정한 개수까지만, 최근 것부터 남고, 저장했다 읽어도 그대로다", () => {
+    let d = emptyData();
+    for (let i = 0; i <= HISTORY.max; i++) {
+      const before = { ...d, memos: [{ id: `x${i}`, text: `메모 ${i}`, date: null, updatedAt: 1 }] };
+      d = keepPast(before, { ...before, memos: [] }, i, id);
+    }
+    expect(d.history).toHaveLength(HISTORY.max);
+    expect(d.history[0].text).toBe(`메모 ${HISTORY.max}`);
+    expect(parseBackup(exportText(d)).history).toEqual(d.history);
+  });
+  it("지난 기록이 없던 예전 저장 내용도 열린다", () => {
+    const old = JSON.parse(exportText(base()));
+    delete old.history;
+    expect(parseBackup(JSON.stringify(old)).history).toEqual([]);
+    expect(parseBackup(JSON.stringify({ ...old, history: [{ kind: "이상함" }, 3, null] })).history).toEqual([]);
   });
 });
