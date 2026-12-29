@@ -3,15 +3,20 @@ import { useRef, useState } from "react";
 import { checkLength, checkText, LIMITS } from "@/lib/check";
 import { clearDone, countAll, editTodo, postpone, removeTodo, todosOn, toggleTodo, type DayTodo } from "@/lib/planner";
 import { newId } from "@/lib/storage";
-import { update } from "@/lib/store";
+import { discard, update } from "@/lib/store";
+import { textOf, useKept } from "@/lib/useKept";
 import type { AppData } from "@/lib/types";
 import Icon from "./Icon";
 
 const REPEAT = { once: "한 번", daily: "매일", weekly: "매주" } as const;
 
 export default function TodoWidget({ data, date }: { data: AppData; date: string }) {
-  const [text, setText] = useState("");
-  const [repeat, setRepeat] = useState<DayTodo["repeat"]>("once");
+  // 쓰다 만 할 일은 새로고침해도 남는다
+  const [draft, setDraft] = useKept<{ text: string; repeat: DayTodo["repeat"] }>("todo", { text: "", repeat: "once" },
+    (v) => ({ text: textOf(v, "text"), repeat: (["daily", "weekly"] as const).find((r) => r === textOf(v, "repeat")) ?? "once" }), (v) => !v.text);
+  const { text, repeat } = draft;
+  const setText = (value: string) => setDraft((d) => ({ ...d, text: value }));
+  const setRepeat = (value: DayTodo["repeat"]) => setDraft((d) => ({ ...d, repeat: value }));
   const [editing, setEditing] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [editError, setEditError] = useState("");
@@ -33,7 +38,7 @@ export default function TodoWidget({ data, date }: { data: AppData; date: string
     setText("");
   };
   const remove = (t: DayTodo, scope: "day" | "forward") => {
-    update((d) => removeTodo(d, t.id, date, scope), "할 일을 지웠어요");
+    discard((d) => removeTodo(d, t.id, date, scope), "할 일을 지웠어요");
     setAsking(null);
   };
 
@@ -46,7 +51,7 @@ export default function TodoWidget({ data, date }: { data: AppData; date: string
           남은 일 내일로
         </button>
         <button className="btn" disabled={!done}
-          onClick={() => update((d) => clearDone(d, date), "완료한 일을 정리했어요")}>완료 정리</button>
+          onClick={() => discard((d) => clearDone(d, date), "완료한 일을 정리했어요")}>완료 정리</button>
       </div>
       <div className="bar h-1.5 shrink-0 overflow-hidden rounded-full bg-soft" aria-hidden="true">
         <div className="bar-fill h-full bg-accent transition-[width]" style={{ width: `${list.length ? (done / list.length) * 100 : 0}%` }} />

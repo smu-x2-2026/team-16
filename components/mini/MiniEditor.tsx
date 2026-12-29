@@ -443,7 +443,7 @@ export default function MiniEditor({ data, stage }: { data: AppData; stage: HTML
                 <span className="w-12 text-right text-[13px] text-muted tabular-nums">{look.radius}</span>
               </label>
               <label className="flex min-h-8 items-center gap-2">
-                <input type="checkbox" className="size-4 accent-(--accent-ink)" checked={look.border} disabled={bare} onChange={(e) => setLook({ border: e.target.checked })} />
+                <input type="checkbox" className="check" checked={look.border} disabled={bare} onChange={(e) => setLook({ border: e.target.checked })} />
                 테두리 보이기
               </label>
               <p className="text-[13px] text-muted">
@@ -493,7 +493,7 @@ export default function MiniEditor({ data, stage }: { data: AppData; stage: HTML
                 <Row label="보일 단추">
                   {HIDEABLE.map(([id, name]) => (
                     <label key={id} className="flex min-h-8 items-center gap-1.5">
-                      <input type="checkbox" className="size-4 accent-(--accent-ink)" checked={!draft.buttons.hidden.includes(id)}
+                      <input type="checkbox" className="check" checked={!draft.buttons.hidden.includes(id)}
                         onChange={(e) => setButtons({ hidden: e.target.checked ? draft.buttons.hidden.filter((b) => b !== id) : [...draft.buttons.hidden, id] })} />
                       {name}
                     </label>
@@ -514,7 +514,7 @@ export default function MiniEditor({ data, stage }: { data: AppData; stage: HTML
                   return (
                     <li key={id} className="flex items-center gap-2 rounded-xl border border-line p-1.5 pl-2.5">
                       <label className="mr-auto flex min-h-8 items-center gap-2">
-                        <input type="checkbox" className="size-4 accent-(--accent-ink)" checked={shown} disabled={shown && draft.tabs.length === 1}
+                        <input type="checkbox" className="check" checked={shown} disabled={shown && draft.tabs.length === 1}
                           onChange={(e) => change((m) => ({ ...m, tabs: e.target.checked ? [...m.tabs, id] : m.tabs.filter((t) => t !== id) }))} />
                         {TAB_NAMES[id]}
                       </label>

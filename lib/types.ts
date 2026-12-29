@@ -260,6 +260,14 @@ export interface Settings {
   hidden: WidgetId[];
 }
 
+/** 지난 기록 하나(지우거나 정리한 것) */
+export interface PastItem {
+  id: string; kind: "todo" | "schedule" | "memo" | "dday"; text: string;
+  /** 그것이 놓여 있던 날짜 */
+  date: string | null; done: boolean;
+  /** 지운 때 */
+  at: number;
+}
 export interface AppData {
   version: 1;
   todos: Todo[];
@@ -267,5 +275,6 @@ export interface AppData {
   schedule: ScheduleItem[];
   memos: Memo[];
   ddays: Dday[];
+  history: PastItem[];
   settings: Settings;
 }

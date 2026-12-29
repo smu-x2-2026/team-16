@@ -3,15 +3,19 @@ import { useState } from "react";
 import { checkDay, checkText, LIMITS } from "@/lib/check";
 import { diffDays, formatDate, formatDday, toKey } from "@/lib/date";
 import { newId } from "@/lib/storage";
-import { update, useNow } from "@/lib/store";
+import { discard, update, useNow } from "@/lib/store";
 import type { AppData } from "@/lib/types";
+import { textOf, useKept } from "@/lib/useKept";
 import Icon from "./Icon";
 
 export default function DdayWidget({ data }: { data: AppData }) {
   const today = toKey(useNow());
   const [past, setPast] = useState(false);
-  const [title, setTitle] = useState("");
-  const [day, setDay] = useState("");
+  // 쓰다 만 D-day도 새로고침해도 남는다
+  const [draft, setDraft] = useKept("dday", { title: "", day: "" }, (v) => ({ title: textOf(v, "title"), day: textOf(v, "day") }), (v) => !v.title && !v.day);
+  const { title, day } = draft;
+  const setTitle = (value: string) => setDraft((d) => ({ ...d, title: value }));
+  const setDay = (value: string) => setDraft((d) => ({ ...d, day: value }));
   const [error, setError] = useState("");
   const all = data.ddays.map((d) => ({ ...d, diff: diffDays(today, d.date) }));
   const groups = { up: all.filter((d) => d.diff >= 0), past: all.filter((d) => d.diff < 0) };
@@ -44,7 +48,7 @@ export default function DdayWidget({ data }: { data: AppData }) {
             <button className={`btn ${d.pinned ? "btn-on" : ""}`} aria-pressed={d.pinned}
               onClick={() => update((s) => ({ ...s, ddays: s.ddays.map((x) => (x.id === d.id ? { ...x, pinned: !x.pinned } : x)) }))}>맨 위로</button>
             <button className="icon-btn" aria-label={`${d.title} 지우기`} title="지우기"
-              onClick={() => update((s) => ({ ...s, ddays: s.ddays.filter((x) => x.id !== d.id) }), "D-day를 지웠어요")}><Icon name="trash" size={16} /></button>
+              onClick={() => discard((s) => ({ ...s, ddays: s.ddays.filter((x) => x.id !== d.id) }), "D-day를 지웠어요")}><Icon name="trash" size={16} /></button>
           </li>
         ))}
       </ul>

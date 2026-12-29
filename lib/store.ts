@@ -2,7 +2,8 @@
 import { useSyncExternalStore } from "react";
 import { toKey } from "./date";
 import { demoData, demoMode, type DemoMode } from "./demo";
-import { loadLocal, saveLocal, STORAGE_KEY } from "./storage";
+import { keepPast } from "./history";
+import { loadLocal, newId, saveLocal, STORAGE_KEY } from "./storage";
 import type { AppData } from "./types";
 
 export interface Snapshot {
@@ -67,6 +68,9 @@ export function update(change: (d: AppData) => AppData, undoMessage?: string) {
     problem: ok ? null : SAVE_FAILED,
   });
 }
+/** 지우거나 정리할 때 쓴다. update와 같지만, 사라지는 것을 지난 기록에 남긴다. 되돌리면 그 기록도 함께 사라진다. */
+export const discard = (change: (d: AppData) => AppData, undoMessage: string) =>
+  update((d) => keepPast(d, change(d), Date.now(), newId), undoMessage);
 export function undo() {
   const back = get().toast?.undo;
   if (back) update(() => back);

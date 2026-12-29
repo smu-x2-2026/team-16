@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { formatDate } from "@/lib/date";
 import { newId } from "@/lib/storage";
-import { update } from "@/lib/store";
+import { discard, update } from "@/lib/store";
 import type { AppData } from "@/lib/types";
 import Icon from "./Icon";
 
@@ -48,13 +48,13 @@ export default function MemoWidget({ data, date }: { data: AppData; date: string
               onChange={(e) => edit(m.id, e.target.value)}
               className={`block field-sizing-content max-h-72 min-h-[84px] w-full resize-none rounded-xl py-1 pr-9 pl-3 text-sm leading-6 outline-none ${data.settings.lined ? "lined" : ""}`} />
             <button className="icon-btn absolute top-0.5 right-0.5" aria-label="메모 지우기" title="지우기"
-              onClick={() => { update((d) => ({ ...d, memos: d.memos.filter((x) => x.id !== m.id) }), "메모를 지웠어요"); setHint(""); }}><Icon name="trash" size={16} /></button>
+              onClick={() => { discard((d) => ({ ...d, memos: d.memos.filter((x) => x.id !== m.id) }), "메모를 지웠어요"); setHint(""); }}><Icon name="trash" size={16} /></button>
           </div>
         ))}
       </div>
       <div className="flex items-center justify-between text-[13px] text-muted">
         <label className="flex items-center gap-1.5">
-          <input type="checkbox" className="size-4 accent-(--accent-ink)" checked={data.settings.lined}
+          <input type="checkbox" className="check" checked={data.settings.lined}
             onChange={(e) => update((d) => ({ ...d, settings: { ...d.settings, lined: e.target.checked } }))} />
           줄노트
         </label>
