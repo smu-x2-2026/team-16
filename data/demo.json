@@ -1,0 +1,28 @@
+{
+  "_설명": "소개 화면의 '예시 데이터로 체험하기'에서 보여 주는 내용. 날짜는 오늘로부터 며칠 뒤인지(day)로 적어서, 언제 열어도 오늘 것으로 보인다. 실제 사람 이름이나 연락처는 넣지 않는다.",
+  "todos": [
+    { "text": "과제 초안 쓰기", "day": 0, "done": false },
+    { "text": "자료 찾기", "day": 0, "done": true },
+    { "text": "도서관 책 반납하고 새 책 예약", "day": 0, "done": false },
+    { "text": "발표 자료 고치기", "day": 0, "done": false },
+    { "text": "조별 회의록 정리", "day": 1, "done": false }
+  ],
+  "rules": [
+    { "text": "물 마시기", "repeat": "daily" },
+    { "text": "주간 회고 쓰기", "repeat": "weekly" }
+  ],
+  "schedule": [
+    { "title": "팀 회의", "day": 0, "start": "10:00", "end": "11:00", "place": "도서관 3층" },
+    { "title": "발표 연습", "day": 0, "start": "15:00", "end": "16:00", "place": "" },
+    { "title": "저녁 약속", "day": 0, "start": "19:00", "end": "20:30", "place": "학교 앞" },
+    { "title": "스터디", "day": 2, "start": "14:00", "end": "16:00", "place": "온라인" }
+  ],
+  "memos": [
+    { "text": "교수님 메일 답장하기\n과제 양식 확인 (PDF, 10MB 이하)", "daily": false },
+    { "text": "발표 순서: 3번째", "daily": true }
+  ],
+  "ddays": [
+    { "title": "최종점검 자료 제출", "day": 2 },
+    { "title": "겨울 여행", "day": 9 }
+  ]
+}

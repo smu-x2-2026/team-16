@@ -1,0 +1,178 @@
+{
+  "_설명": "작은 창(앱 전용)의 기준값. 크기나 기본 자리를 바꾸려면 이 파일만 고치면 된다. 자리는 위젯(size) 너비·높이에 대한 비율이다. 0보다 작거나 1보다 크면 위젯 밖 여유 공간(overhang)에 놓인다.",
+  "size": {
+    "width": 253,
+    "height": 280
+  },
+  "overhang": 120,
+  "defaultPanel": {
+    "x": 0.02,
+    "y": 0.035,
+    "w": 0.96,
+    "h": 0.93
+  },
+  "defaultPanelPhoto": {
+    "x": 0.03,
+    "y": 0.4,
+    "w": 0.94,
+    "h": 0.58
+  },
+  "defaultCharacter": {
+    "x": -0.46,
+    "y": 0.08,
+    "w": 0.5,
+    "h": 0.9
+  },
+  "imageMaxPx": 800,
+  "imageMaxBytes": 900000,
+  "cutoutMinClearRatio": 0.03,
+  "solidAlpha": 40,
+  "clickThrough": true,
+  "defaultFocus": {
+    "x": 50,
+    "y": 25
+  },
+  "picture": {
+    "minW": 0.12,
+    "maxW": 1.6
+  },
+  "sticker": {
+    "max": 6,
+    "maxPx": 420,
+    "maxBytes": 260000,
+    "startW": 0.3
+  },
+  "panel": {
+    "minW": 0.75,
+    "minH": 0.58,
+    "opacityMin": 0.6,
+    "radiusMax": 32,
+    "default": {
+      "opacity": 1,
+      "radius": 22,
+      "border": true
+    },
+    "snapPx": 8
+  },
+  "fonts": [
+    {
+      "id": "default",
+      "name": "분위기에 맞춤 (기본)",
+      "stack": ""
+    },
+    {
+      "id": "serif",
+      "name": "명조",
+      "stack": "'Batang', 'AppleMyungjo', 'Noto Serif CJK KR', 'Noto Serif KR', serif"
+    },
+    {
+      "id": "round",
+      "name": "굴림",
+      "stack": "'Gulim', 'Dotum', 'Apple SD Gothic Neo', sans-serif"
+    },
+    {
+      "id": "mono",
+      "name": "타자기",
+      "stack": "'D2Coding', 'Consolas', 'Courier New', monospace"
+    },
+    {
+      "id": "gaegu",
+      "files": [400, 700],
+      "name": "개구 · 손글씨",
+      "stack": "'Gaegu', var(--font-sans)",
+      "skin": "note"
+    },
+    {
+      "id": "nanum-pen-script",
+      "files": [400],
+      "name": "나눔손글씨 펜 · 손글씨",
+      "stack": "'Nanum Pen Script', var(--font-sans)",
+      "skin": "note"
+    },
+    {
+      "id": "hi-melody",
+      "files": [400],
+      "name": "하이멜로디 · 손글씨",
+      "stack": "'Hi Melody', var(--font-sans)",
+      "skin": "note"
+    },
+    {
+      "id": "gowun-dodum",
+      "files": [400],
+      "name": "고운돋움 · 둥근 글씨",
+      "stack": "'Gowun Dodum', var(--font-sans)",
+      "skin": "soft"
+    },
+    {
+      "id": "jua",
+      "files": [400],
+      "name": "주아 · 둥근 글씨",
+      "stack": "'Jua', var(--font-sans)",
+      "skin": "soft"
+    },
+    {
+      "id": "sunflower",
+      "files": [500, 700],
+      "name": "해바라기 · 둥근 글씨",
+      "stack": "'Sunflower', var(--font-sans)",
+      "skin": "soft"
+    },
+    {
+      "id": "gowun-batang",
+      "files": [400, 700],
+      "name": "고운바탕 · 명조",
+      "stack": "'Gowun Batang', var(--font-sans)",
+      "skin": "glass"
+    },
+    {
+      "id": "nanum-myeongjo",
+      "files": [400, 700],
+      "name": "나눔명조 · 명조",
+      "stack": "'Nanum Myeongjo', var(--font-sans)",
+      "skin": "glass"
+    },
+    {
+      "id": "noto-serif-kr",
+      "files": [400, 700],
+      "name": "본명조 · 명조",
+      "stack": "'Noto Serif KR', var(--font-sans)",
+      "skin": "glass"
+    },
+    {
+      "id": "orbit",
+      "files": [400],
+      "name": "오르빗 · 기계 글씨",
+      "stack": "'Orbit', var(--font-sans)",
+      "skin": "hud"
+    },
+    {
+      "id": "ibm-plex-sans-kr",
+      "files": [400, 700],
+      "name": "IBM Plex · 기계 글씨",
+      "stack": "'IBM Plex Sans KR', var(--font-sans)",
+      "skin": "hud"
+    },
+    {
+      "id": "do-hyeon",
+      "files": [400],
+      "name": "도현 · 기계 글씨",
+      "stack": "'Do Hyeon', var(--font-sans)",
+      "skin": "hud"
+    }
+  ],
+  "text": {
+    "scaleMin": 0.85,
+    "scaleMax": 1.25,
+    "fontMaxBytes": 20000000
+  },
+  "tabs": [
+    "todo",
+    "schedule",
+    "memo"
+  ],
+  "bubbleTail": 16,
+  "presets": {
+    "max": 5,
+    "maxChars": 4000000
+  }
+}

@@ -1,0 +1,9 @@
+[
+  { "id": "pink", "name": "핑크", "accent": "#d97899", "bg": "#fff9fb", "text": "#47333b" },
+  { "id": "red", "name": "레드", "accent": "#e03c56", "bg": "#fff8f9", "text": "#3f2328" },
+  { "id": "cream", "name": "크림", "accent": "#b87e4b", "bg": "#fffdf5", "text": "#4a3524" },
+  { "id": "mint", "name": "민트", "accent": "#4c9c91", "bg": "#f6fcfb", "text": "#27423e" },
+  { "id": "lavender", "name": "라벤더", "accent": "#8f63d2", "bg": "#faf7ff", "text": "#3e2d5c" },
+  { "id": "sky", "name": "소다스카이", "accent": "#4a96d6", "bg": "#f5fbff", "text": "#233f59" },
+  { "id": "mocha", "name": "다크모카", "accent": "#e38ca9", "bg": "#231f24", "text": "#f5edf0" }
+]

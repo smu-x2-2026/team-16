@@ -1,0 +1,101 @@
+{
+  "_설명": "큰 화면의 기준값. 옆줄 너비, 소품 개수, 배경 무늬처럼 큰 화면 꾸미기에 쓰는 숫자는 이 파일만 고치면 된다.",
+  "side": {
+    "width": 256,
+    "default": [
+      "calendar",
+      "dday"
+    ],
+    "allowed": [
+      "calendar",
+      "dday"
+    ]
+  },
+  "popup": [
+    "calc"
+  ],
+  "character": {
+    "imagePx": 480,
+    "size": 128,
+    "inDial": 140
+  },
+  "background": {
+    "patterns": [
+      {
+        "id": "dots",
+        "name": "물방울"
+      },
+      {
+        "id": "grid",
+        "name": "모눈"
+      },
+      {
+        "id": "stripes",
+        "name": "줄무늬"
+      },
+      {
+        "id": "checks",
+        "name": "체크"
+      },
+      {
+        "id": "leaf",
+        "name": "빛 번짐"
+      },
+      {
+        "id": "lamp",
+        "name": "등불"
+      },
+      {
+        "id": "space",
+        "name": "별 모눈"
+      },
+      {
+        "id": "cosmos",
+        "name": "우주"
+      },
+      {
+        "id": "tree",
+        "name": "유리나무"
+      },
+      {
+        "id": "paper",
+        "name": "종이"
+      }
+    ],
+    "imageMaxPx": 1920,
+    "imageMaxBytes": 700000,
+    "veilMax": 0.8,
+    "veilDefault": 0.25
+  },
+  "card": {
+    "radiusMax": 32,
+    "glassMin": 0.5,
+    "glassMax": 0.95,
+    "default": {
+      "shape": "card",
+      "radius": 20,
+      "border": true,
+      "glass": 0.78
+    }
+  },
+  "sticker": {
+    "max": 8,
+    "minW": 32,
+    "maxW": 420,
+    "startW": 120,
+    "reach": 0.6
+  },
+  "text": {
+    "scaleMin": 0.9,
+    "scaleMax": 1.2
+  },
+  "buttons": {
+    "soft": "10px",
+    "round": "999px",
+    "square": "3px"
+  },
+  "presets": {
+    "max": 5
+  },
+  "storageMaxChars": 4500000
+}

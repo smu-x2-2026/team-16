@@ -1,0 +1,107 @@
+{
+  "_설명": "분위기(화면의 재질감) 목록. 분위기를 고르면 theme(색), background(배경), card(칸 모양), buttons(단추 모양)가 함께 바뀐다. sub는 보조색으로, '지금'을 나타내는 것(지금 시각 선, 진행 중인 일정, 남은 시간)에만 쓴다. 실제 모양은 app/globals.css의 '분위기' 부분이 그린다. 값을 바꾸려면 이 파일만 고치면 된다. font는 그 분위기의 기본 글꼴(data/mini.json의 fonts에 있는 id)이고, 글꼴을 \"분위기에 맞춤\"으로 두면 이 글꼴로 보인다. miniRadius는 그 분위기에서 작은 창 판의 처음 모서리 둥글기(없으면 data/mini.json의 기본값). character는 그 분위기의 기본 캐릭터 그림(public/characters). 사용자가 캐릭터 그림을 넣지 않았을 때 큰 화면의 캐릭터 자리에 보인다. 없으면 직접 그린 기본 곰 얼굴이 나온다.",
+  "skins": [
+    {
+      "id": "note",
+      "name": "공책",
+      "about": "책상 위에 놓인 공책 종이와 연필. 손으로 그은 선과 빗금, 형광펜 표시",
+      "theme": {
+        "accent": "#4a4d52",
+        "bg": "#c6b596",
+        "text": "#303236"
+      },
+      "sub": "#e3c56e",
+      "background": {
+        "kind": "pattern",
+        "pattern": "paper"
+      },
+      "card": {
+        "shape": "card",
+        "radius": 4,
+        "border": true,
+        "glass": 0.78
+      },
+      "buttons": "square",
+      "font": "gaegu",
+      "miniRadius": 5,
+      "character": "/characters/note.webp"
+    },
+    {
+      "id": "soft",
+      "name": "클레이",
+      "about": "납작하게 빚은 점토 조각 같은 화면. 눈이 편한 흐린 색에, 도톰한 두께가 보여요",
+      "theme": {
+        "accent": "#7da38c",
+        "bg": "#e6e3da",
+        "text": "#3b3f3a"
+      },
+      "background": {
+        "kind": "color"
+      },
+      "card": {
+        "shape": "card",
+        "radius": 28,
+        "border": true,
+        "glass": 0.78
+      },
+      "buttons": "round",
+      "sub": "#e2a07a",
+      "font": "jua",
+      "character": "/characters/soft.webp"
+    },
+    {
+      "id": "glass",
+      "name": "유리나무",
+      "about": "눈 내리는 밤의 유리 나무 숲. 뒤가 비치는 유리 칸에, 지금 할 일만 따뜻하게 빛나요",
+      "theme": {
+        "accent": "#a9d6f7",
+        "bg": "#0e1830",
+        "text": "#eef4fb"
+      },
+      "sub": "#ffcf8f",
+      "background": {
+        "kind": "pattern",
+        "pattern": "tree"
+      },
+      "card": {
+        "shape": "glass",
+        "radius": 24,
+        "border": true,
+        "glass": 0.78
+      },
+      "buttons": "soft",
+      "font": "gowun-batang",
+      "character": "/characters/glass.webp"
+    },
+    {
+      "id": "hud",
+      "name": "우주",
+      "about": "우주선 조종석 창 너머로 빛의 고리가 보이는 화면. 눌리는 자판과 계기판 숫자",
+      "theme": {
+        "accent": "#e3cda0",
+        "bg": "#15121f",
+        "text": "#e9e5f0"
+      },
+      "background": {
+        "kind": "pattern",
+        "pattern": "cosmos"
+      },
+      "card": {
+        "shape": "card",
+        "radius": 6,
+        "border": true,
+        "glass": 0.78
+      },
+      "buttons": "square",
+      "sub": "#a99be6",
+      "font": "orbit",
+      "miniRadius": 8,
+      "character": "/characters/hud.webp"
+    },
+    {
+      "id": "flat",
+      "name": "기본",
+      "about": "장식 없는 바탕. 여기서부터 직접 꾸며 보세요"
+    }
+  ]
+}

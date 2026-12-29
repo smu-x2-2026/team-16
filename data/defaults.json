@@ -1,0 +1,16 @@
+{
+  "motto": "작은 일도 해낸 거야, 대단해!",
+  "goalTime": "18:00",
+  "minContrast": 4.5,
+  "limits": { "title": 200, "place": 100, "dday": 100, "yearMin": 1900, "yearMax": 2199 },
+  "timeline": { "startHour": 8, "endHour": 22, "hourHeight": 52, "minMinutes": 30 },
+  "grid": { "cols": 12, "rowHeight": 40, "gap": 12, "maxRows": 20 },
+  "widgets": {
+    "todo": { "name": "할 일", "x": 0, "y": 0, "w": 6, "h": 10, "minW": 3, "minH": 6 },
+    "schedule": { "name": "일정", "x": 6, "y": 0, "w": 6, "h": 10, "minW": 3, "minH": 6 },
+    "memo": { "name": "메모", "x": 0, "y": 10, "w": 12, "h": 5, "minW": 3, "minH": 5 },
+    "calendar": { "name": "달력", "x": 0, "y": 15, "w": 4, "h": 8, "minW": 3, "minH": 8 },
+    "dday": { "name": "D-day", "x": 4, "y": 15, "w": 4, "h": 8, "minW": 3, "minH": 5 },
+    "calc": { "name": "계산기", "x": 8, "y": 15, "w": 4, "h": 8, "minW": 3, "minH": 8 }
+  }
+}
