@@ -46,7 +46,7 @@
 |---|---|---|---|
 | ![공책 작은 창](docs/4-ui/screenshots/mini-note.webp) | ![클레이 작은 창](docs/4-ui/screenshots/mini-soft.webp) | ![유리나무 작은 창](docs/4-ui/screenshots/mini-glass.webp) | ![우주 작은 창](docs/4-ui/screenshots/mini-hud.webp) |
 
-작은 창은 화면 내용만 찍어 색 바탕 위에 올린 것입니다. 실제 Windows의 투명 창에서는 아직 확인하지 못했습니다.
+작은 창은 화면 내용만 찍어 색 바탕 위에 올린 것입니다. 실제 Windows 바탕화면에 투명한 창으로 뜨는 것은 12/29에 사용자가 직접 확인했습니다.
 
 ### 꾸미기 판과 소개 페이지
 
