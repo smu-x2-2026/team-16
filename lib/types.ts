@@ -101,6 +101,8 @@ export interface MiniPanelLook {
   color: string | null;
   /** 판 바탕의 불투명한 정도(0~1). 글자는 흐려지지 않는다. */
   opacity: number;
+  /** 할 일·일정·메모 줄 바탕의 불투명한 정도(0~1). 0이면 줄 바탕이 완전히 비친다. 글자는 흐려지지 않는다. */
+  rows: number;
   /** 모서리 둥글기(px) */
   radius: number;
   border: boolean;

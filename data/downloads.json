@@ -1,0 +1,31 @@
+{
+  "_설명": "내려받기 화면(/download)에 보이는 앱 파일 목록. url에는 파일을 올려 둔 곳의 공유 주소를 적는다(비어 있으면 단추가 '준비 중'으로 보인다). 파일이 커서 저장소에는 넣지 않는다.",
+  "version": "0.1.0 시험판",
+  "updated": "2026-12-30",
+  "items": [
+    {
+      "id": "win",
+      "os": "Windows",
+      "detail": "Windows 10 · 11 (64비트)",
+      "file": "Deskmate-Windows-drive.zip",
+      "size": "",
+      "url": "https://drive.google.com/file/d/1Rt1uoEFFZoT50qtfo084ki_uksCA1QmP/view?usp=drive_link"
+    },
+    {
+      "id": "mac-arm",
+      "os": "Mac · Apple 칩",
+      "detail": "M1 이후의 Mac",
+      "file": "Deskmate-Mac-AppleSilicon-drive.zip",
+      "size": "",
+      "url": "https://drive.google.com/file/d/1f9Iyf5Frlj8ju9nAhkV4Af7HxkxO4MET/view?usp=drive_link"
+    },
+    {
+      "id": "mac-intel",
+      "os": "Mac · Intel",
+      "detail": "Intel 칩 Mac",
+      "file": "Deskmate-Mac-Intel-drive.zip",
+      "size": "",
+      "url": "https://drive.google.com/file/d/1U9zq8juLx6B-u5irt4QH59_vAJppNkUi/view?usp=sharing"
+    }
+  ]
+}

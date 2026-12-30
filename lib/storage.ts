@@ -188,6 +188,7 @@ function readPanelLook(v: unknown): MiniPanelLook {
     box,
     color: isHex(v.color) ? v.color : null,
     opacity: between(v.opacity, mini.panel.opacityMin, 1, base.opacity),
+    rows: between(v.rows, 0, 1, base.rows),
     radius: between(v.radius, 0, mini.panel.radiusMax, base.radius),
     border: v.border !== false,
   };

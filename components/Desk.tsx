@@ -25,6 +25,7 @@ import Notice from "./Notice";
 import SettingsDialog from "./SettingsDialog";
 import Sticker from "./Sticker";
 import TabView from "./TabView";
+import MiniWeb from "./mini/MiniWeb";
 import Welcome from "./Welcome";
 import WidgetGrid from "./WidgetGrid";
 
@@ -131,9 +132,9 @@ function Loaded({ snap }: { snap: Snapshot }) {
       return app.openMini({ ...canvasOf(), pinned: settings.mini.pinned });
     }
     try {
-      const body = await openMini(() => setMini(null));
+      const body = await openMini(canvasOf(), () => setMini(null));
       if (body) setMini(body);
-      else notify("이 브라우저는 작은 창을 지원하지 않아요. 창을 좁게 줄여도 쓰기 편하게 바뀌어요.");
+      else notify("이 브라우저는 작은 창을 띄울 수 없어요. Chrome이나 Edge에서 열어 주세요.");
     } catch {
       notify("작은 창을 열지 못했어요. 한 번 더 눌러 주세요.");
     }
@@ -141,7 +142,7 @@ function Loaded({ snap }: { snap: Snapshot }) {
 
   // 분위기는 app/globals.css가 이 표시를 보고 그린다. 글꼴을 따로 고르지 않았을 때만 분위기의 제목 글꼴을 쓴다.
   const skinMark = { "data-skin": settings.skin, "data-font": settings.font.font === "default" ? "default" : undefined, "data-glass": glassMark(big.glass) };
-  const miniEditing = panel && !!app && view.target === "mini";
+  const miniEditing = panel && view.target === "mini";
   /** 꾸미기 판에서 보고 있는 칸. 그림 칸이면 소품을 잡을 수 있고, 칸 칸이면 칸을 옮길 수 있다. */
   const tab = panel && !miniEditing ? view.tab : null;
   const board: Board = {
@@ -184,11 +185,8 @@ function Loaded({ snap }: { snap: Snapshot }) {
           <button className="btn btn-main" onClick={() => reopen("/")}>내 것으로 시작하기</button>
         </div>
       )}
-      {mini && createPortal(
-        <div style={vars} className="flex h-dvh flex-col gap-2 bg-bg p-2 text-ink">
-          <div className="flex items-center"><DateNav date={date} today={today}><strong className="pl-1">{formatDate(date)}</strong><strong className="invisible pl-1" aria-hidden="true">{WIDEST_DATE}</strong></DateNav></div>
-          <TabView data={data} date={date} />
-        </div>, mini)}
+      {/* 브라우저의 작은 창에도 앱과 같은 작은 창(꾸민 판, 분위기, 소품)을 그린다 */}
+      {mini && createPortal(<MiniWeb data={data} problem={problem} />, mini)}
     </>
   );
   const alert = (

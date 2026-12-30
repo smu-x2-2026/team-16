@@ -60,13 +60,21 @@ export function useInstall(): "installed" | "ready" | "manual" {
 }
 
 /** 항상 위에 떠 있는 작은 창 (Windows의 Chrome, Edge) */
-export async function openMini(onClose: () => void): Promise<HTMLElement | null> {
+let miniWin: Window | null = null;
+/** 브라우저의 작은 창을 닫는다(작은 창의 닫기 단추) */
+export const closeWebMini = () => { miniWin?.close(); miniWin = null; };
+/** 큰 화면으로 돌아간다(작은 창의 "큰 화면 열기" 단추). 브라우저가 허락하면 큰 화면 창이 앞으로 온다. */
+export const focusMain = () => { window.focus(); };
+
+export async function openMini(size: { width: number; height: number }, onClose: () => void): Promise<HTMLElement | null> {
   const api = window.documentPictureInPicture;
   if (!api) return null;
-  const win = await api.requestWindow({ width: 380, height: 560 });
+  const win = await api.requestWindow(size);
+  miniWin = win;
+  win.document.body.style.margin = "0";
   document.querySelectorAll('link[rel="stylesheet"], style').forEach((n) => win.document.head.append(n.cloneNode(true)));
   win.document.documentElement.lang = "ko";
   win.document.title = "데스크메이트";
-  win.addEventListener("pagehide", onClose);
+  win.addEventListener("pagehide", () => { if (miniWin === win) miniWin = null; onClose(); });
   return win.document.body;
 }

@@ -6,6 +6,18 @@
 ## 한 줄 소개
 학생, 직장인의 일정 문제를 위젯으로 푼다
 
+## 바로 가기
+
+| 볼 것 | 링크 |
+|---|---|
+| 웹으로 써 보기 | https://desk-mate-ochre.vercel.app/ |
+| 앱으로 써 보기 (설치 안내) | [구글 드라이브에서 열기](https://drive.google.com/file/d/1vf8PE1ZNdlri4boQC1bClAVS82yoTb6p/view?usp=drive_link) |
+| 실행 영상 | https://claude.ai/artifact/2JWJxyJe7fvkNBpkZTVTZ5 |
+| GitHub | https://github.com/smu-x2-2026/team-16 |
+| 전체 작품집 | https://daboyeo.oqoq.ai/v/wbQqKnTm#t16 |
+| 만든 사람 | [링크드인](https://www.linkedin.com/in/%EC%9E%AC%EC%9B%90-%EA%B9%80-843568459/) |
+| 강사님 | [링크드인](https://www.linkedin.com/in/%EC%9C%A0%EC%A0%95-%EA%B9%80-226b011b9/) |
+
 ## 데스크메이트
 
 **흩어진 할 일, 일정, 메모를 PC 한 화면에 모으고 내 취향대로 꾸미는 플래너**
@@ -72,14 +84,14 @@
 
 ## 링크
 - 첫 화면(Day1, AI 앱 빌더):
-- 배포 URL:
+- 배포 URL: https://desk-mate-ochre.vercel.app/
 - 공유 시트 조 탭:
 
 ## 실행하는 방법
 1. [Node.js](https://nodejs.org) LTS를 설치합니다.
 2. 이 폴더에서 `npm install`, 그다음 `npm run dev`를 실행합니다.
 3. 브라우저에서 `http://localhost:3000`을 엽니다.
-4. 서비스 소개와 사용 설명서는 `http://localhost:3000/intro`, 예시 데이터로 체험하기는 `http://localhost:3000/?demo=1`입니다(체험 중에 바꾼 것은 저장되지 않습니다).
+4. 서비스 소개와 사용 설명서는 `http://localhost:3000/intro`, 앱 내려받기 화면은 `http://localhost:3000/download`, 예시 데이터로 체험하기는 `http://localhost:3000/?demo=1`입니다(체험 중에 바꾼 것은 저장되지 않습니다).
 
 바탕화면 아이콘으로 여는 방법은 `docs/5-spec/install-guide.md`에 있습니다.
 

@@ -49,6 +49,7 @@
     "radiusMax": 32,
     "default": {
       "opacity": 1,
+      "rows": 1,
       "radius": 22,
       "border": true
     },

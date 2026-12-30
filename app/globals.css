@@ -574,3 +574,21 @@
 }
 .mini-panel[data-skin="hud"][data-layer="body"][data-shape="card"][data-border="off"]::after { display: none; }
 
+/*
+ * 작은 창의 줄 바탕 비침(꾸미기 → 작은 창 → 판 → "줄 바탕 비침"). --mini-row-o가 줄 바탕의 불투명한 정도(0~1)다.
+ * 분위기마다 줄 바탕색이 달라서, 그 색(--row-base)을 투명과 섞어 비치게 한다. 글자와 체크 칸은 흐려지지 않는다.
+ * "지금" 일정(.row-now)은 눈에 띄어야 해서 그대로 둔다. 공책은 원래 줄 바탕이 없으므로 "판 없음"의 종이 띠에만 적용한다.
+ */
+.mini-panel { --row-base: var(--surface); }
+.mini-panel[data-skin="soft"] { --row-base: color-mix(in srgb, var(--accent) 15%, var(--surface)); }
+.mini-panel[data-skin="glass"] { --row-base: color-mix(in srgb, var(--ink) 8%, transparent); }
+.mini-panel[data-skin="hud"] { --row-base: var(--pit, var(--surface)); }
+.mini-panel[data-skin="note"] { --row-base: var(--paper); }
+.mini-panel[data-rowfade]:not([data-skin="note"]) .row:not(.row-now),
+.mini-panel.mini-bare[data-rowfade][data-skin="note"] .row:not(.row-now) {
+  background: color-mix(in srgb, var(--row-base) calc(var(--mini-row-o, 1) * 100%), transparent) !important;
+  border-color: color-mix(in srgb, var(--line) calc(var(--mini-row-o, 1) * 100%), transparent) !important;
+  box-shadow: none !important;
+}
+/* 줄 바탕이 거의 사라지면 뒤 그림 위에서도 읽히게 글자 둘레를 밝힌다 */
+.mini-panel[data-rowfade="clear"] .row { text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 7px var(--bg); }

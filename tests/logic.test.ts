@@ -393,7 +393,7 @@ describe("작은 창", () => {
       ...d.settings.mini, image: img, kind: "photo", focusX: 10, focusY: 80, pinned: false, front: true,
       place: { x: 0.2, y: -0.3, w: 0.6, rot: -30, flip: true },
       stickers: [{ id: "s1", image: img, ratio: 1.5, front: false, x: 1.1, y: -0.2, w: 0.25, rot: 45, flip: true }],
-      panel: { shape: "bubble", box: { x: 0.05, y: 0.3, w: 0.9, h: 0.65 }, color: "#223344", opacity: 0.8, radius: 8, border: false },
+      panel: { shape: "bubble", box: { x: 0.05, y: 0.3, w: 0.9, h: 0.65 }, color: "#223344", opacity: 0.8, rows: 0.4, radius: 8, border: false },
       text: { font: "custom", custom: { id: "abc-123", name: "손글씨" }, scale: 1.15, color: "#112233" },
       buttons: { shape: "circle", color: "#aa3366", clear: true, icons: "emoji", hidden: ["pin"] },
       tabs: ["schedule", "todo"],
@@ -441,7 +441,7 @@ describe("작은 창", () => {
     // 닫기 단추는 숨길 수 없다
     expect(m.buttons).toEqual({ shape: "soft", color: null, clear: false, icons: "line", hidden: ["pin"] });
     expect(m.tabs).toEqual(["memo"]);
-    expect(m.panel).toEqual({ shape: "card", box: { x: 0, y: 0, w: MINI.panel.minW, h: 1 }, color: null, opacity: MINI.panel.opacityMin, radius: MINI.panel.radiusMax, border: true });
+    expect(m.panel).toEqual({ shape: "card", box: { x: 0, y: 0, w: MINI.panel.minW, h: 1 }, color: null, opacity: MINI.panel.opacityMin, rows: 1, radius: MINI.panel.radiusMax, border: true });
   });
   it("보이는 칸이 하나도 없게 되지는 않는다", () => {
     const d = JSON.parse(exportText(emptyData()));
@@ -793,6 +793,17 @@ describe("분위기", () => {
     expect(skinCharacter("flat")).toBeNull();
     // 기본 캐릭터는 저장되는 꾸밈이 아니다. 분위기의 처음 모습에서 캐릭터 그림은 비어 있다(사용자가 넣으면 그 그림이 대신 나온다).
     expect(freshLook("hud").sticker).toBeNull();
+  });
+  it("작은 창의 줄 바탕 비침은 처음에 꺼져 있고(불투명 1), 0~1 사이만 받으며 저장했다 불러와도 그대로다", () => {
+    expect(emptyData().settings.mini.panel.rows).toBe(1);
+    const d = emptyData();
+    d.settings.mini.panel.rows = 0.3;
+    expect(parseBackup(exportText(d)).settings.mini.panel.rows).toBe(0.3);
+    const raw = JSON.parse(exportText(d));
+    raw.settings.mini.panel.rows = -5;
+    expect(parseBackup(JSON.stringify(raw)).settings.mini.panel.rows).toBe(0);
+    delete raw.settings.mini.panel.rows;   // 이 값이 없던 때의 파일은 불투명으로 연다
+    expect(parseBackup(JSON.stringify(raw)).settings.mini.panel.rows).toBe(1);
   });
   it("분위기마다 정해 둔 기본 글꼴은 글꼴 목록에 있고, 글꼴 파일과 허락글이 함께 들어 있다", () => {
     const css = readFileSync("app/globals.css", "utf8");
