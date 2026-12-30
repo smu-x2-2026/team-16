@@ -437,6 +437,12 @@ export default function MiniEditor({ data, stage }: { data: AppData; stage: HTML
                 <span className="w-12 text-right text-[13px] text-muted tabular-nums">{Math.round((1 - look.opacity) * 100)}%</span>
               </label>
               <label className="flex items-center gap-2">
+                <span className="w-20 shrink-0">줄 바탕 비침</span>
+                <input type="range" className="flex-1" min={0} max={1} step={0.02} value={look.rows}
+                  aria-valuetext={`줄 바탕 불투명 ${Math.round(look.rows * 100)}%`} onChange={(e) => setLook({ rows: Number(e.target.value) })} />
+                <span className="w-12 text-right text-[13px] text-muted tabular-nums">{Math.round((1 - look.rows) * 100)}%</span>
+              </label>
+              <label className="flex items-center gap-2">
                 <span className="w-20 shrink-0">모서리</span>
                 <input type="range" className="flex-1" min={0} max={MINI.panel.radiusMax} step={1} value={look.radius} disabled={bare}
                   aria-valuetext={`둥글기 ${look.radius}`} onChange={(e) => setLook({ radius: Number(e.target.value) })} />
@@ -449,6 +455,7 @@ export default function MiniEditor({ data, stage }: { data: AppData; stage: HTML
               <p className="text-[13px] text-muted">
                 {bare ? "판 없이 글자와 할 일 칸만 보여요. 판 색은 할 일 칸의 색으로 쓰여요."
                   : `글자가 읽히도록 판은 ${Math.round((1 - MINI.panel.opacityMin) * 100)}%까지만 비치고, 글자색은 판 색에 맞춰 알아서 바뀌어요.`}
+                {" 줄 바탕 비침은 할 일·일정·메모 줄의 흰 바탕을 비치게 해요. 100%면 줄 바탕이 사라지고 글자만 남아요."}
                 {look.shape === "bubble" && " 말풍선의 꼬리는 캐릭터 쪽을 향해요."}
               </p>
               <div className="flex flex-wrap gap-1.5 border-t border-line pt-3">

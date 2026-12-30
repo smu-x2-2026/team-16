@@ -2,7 +2,6 @@
 import { useRef, useState } from "react";
 import { BIG, hasRoom, inGrid, restyle, shiftSide, SIDE_ALLOWED, styleOf, unstyle } from "@/lib/big";
 import { fixText, isReadable } from "@/lib/color";
-import { desktop } from "@/lib/desktop";
 import { defaultLayout, readingOrder, shiftOrder, tidy, WIDGET_IDS, WIDGETS } from "@/lib/layout";
 import { tidyAngle } from "@/lib/mini";
 import { prepareBackground, prepareHeaderSticker, prepareSticker } from "@/lib/miniImage";
@@ -52,15 +51,15 @@ interface Props {
 
 /** 꾸미기 판. 위쪽에서 큰 화면과 작은 창을 오가고, 그 아래 칸(그림, 칸, 글자·단추, 내 모양)에서 고른다. */
 export default function CustomizePanel({ data, wide, onClose, view, onView, big, onBig, picked, onPick, stage }: Props) {
-  const app = !!desktop();
-  const target = app ? view.target : "big";
+  // 작은 창 꾸미기는 앱과 브라우저에서 똑같이 된다
+  const target = view.target;
   return (
     <aside aria-label="꾸미기" className="flex flex-col gap-4 text-sm">
       <div className="flex items-center">
         <h2 className="mr-auto text-lg font-bold">꾸미기</h2>
         <button className="btn btn-main" onClick={onClose}>다 했어요</button>
       </div>
-      {app && (
+      {(
         <div role="tablist" aria-label="꾸밀 화면" className="flex rounded-xl bg-soft p-1">
           {([["big", "큰 화면"], ["mini", "작은 창"]] as const).map(([id, name]) => (
             <button key={id} role="tab" aria-selected={target === id} onClick={() => onView({ ...view, target: id })}

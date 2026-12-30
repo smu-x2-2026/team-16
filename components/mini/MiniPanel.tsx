@@ -6,6 +6,7 @@ import { desktop } from "@/lib/desktop";
 import { useEffect, useRef } from "react";
 import { useFontFamily } from "@/lib/fontStore";
 import { bubblePath, type Box, type Tail } from "@/lib/mini";
+import { closeWebMini, focusMain } from "@/lib/pwa";
 import { update } from "@/lib/store";
 import type { AppData, MiniButton, MiniSettings, MiniTab, Theme } from "@/lib/types";
 import Icon, { type IconName } from "../Icon";
@@ -53,6 +54,8 @@ function lookStyle(mini: MiniSettings, theme: Theme, font: string | null): React
     "--mini-ground": `color-mix(in srgb, ${panel.color ? "var(--bg)" : "var(--surface)"} ${Math.round(panel.opacity * 100)}%, transparent)`,
     // 우주의 깎인 모서리. 둥글기 값의 두 배만큼 깎되, 창 단추를 침범하지 않게 막는다.
     "--mini-cut": `${Math.min(panel.radius * 2, 24)}px`,
+    // 줄 바탕의 불투명한 정도. app/globals.css가 이 값으로 줄 바탕을 비치게 한다.
+    "--mini-row-o": panel.rows,
     "--mini-r": tabRadius,
     "--mini-check": checkRadius,
     "--mini-btn-r": buttonRadius,
@@ -133,7 +136,7 @@ export default function MiniPanel({ data, mini, date, box, tab, layer, tail, pro
   const hideIn = (which: "body" | "controls") => (layer === which ? "invisible" : "pointer-events-auto");
 
   return (
-    <section aria-label={body ? "오늘" : "창 단추와 칸 고르기"} data-skin={data.settings.skin} data-glass={glassMark(data.settings.big.glass)} data-layer={layer} data-shape={panel.shape} data-border={panel.border ? "on" : "off"} data-clear={panel.opacity < 0.99 || undefined} style={{ ...box, ...lookStyle(mini, data.settings.theme, font), ...glassVars(data.settings.big.glass), "--accent2": skinSub(data.settings.skin), ...frame } as React.CSSProperties}
+    <section aria-label={body ? "오늘" : "창 단추와 칸 고르기"} data-skin={data.settings.skin} data-glass={glassMark(data.settings.big.glass)} data-layer={layer} data-shape={panel.shape} data-border={panel.border ? "on" : "off"} data-clear={panel.opacity < 0.99 || undefined} data-rowfade={panel.rows >= 0.995 ? undefined : panel.rows < 0.4 ? "clear" : "some"} style={{ ...box, ...lookStyle(mini, data.settings.theme, font), ...glassVars(data.settings.big.glass), "--accent2": skinSub(data.settings.skin), ...frame } as React.CSSProperties}
       className={`mini-panel absolute isolate border-solid border-ink ${body ? "select-text" : "pointer-events-none z-30"} ${panel.shape === "none" ? "mini-bare" : ""} ${body && card && panel.opacity >= 0.99 ? "shadow-[0_6px_14px_rgba(0,0,0,0.22)]" : ""}`}>
       {body && panel.shape === "bubble" && tail && (
         // 판과 꼬리를 한 덩어리로 그린다. 장식이라 마우스는 받지 않는다.
@@ -149,17 +152,18 @@ export default function MiniPanel({ data, mini, date, box, tab, layer, tail, pro
             <span className="date-full" aria-hidden="true">{formatDate(date)}</span><span className="date-short" aria-hidden="true">{shortDate(date)}</span>
           </h1>
           <div className={`flex shrink-0 items-center gap-1 ${hideIn("body")}`}>
-            {shows("pin") && (
+            {/* 브라우저의 작은 창은 늘 위에 떠 있어서 이 단추가 필요 없다 */}
+            {shows("pin") && desktop() && (
               <button className={`mini-btn ${clearBtn} ${pinned ? (buttons.clear ? "text-accent-ink" : "bg-soft text-accent-ink") : ""}`} aria-pressed={pinned}
                 aria-label="항상 위에 두기" title={pinned ? "항상 위에 두기: 켜짐" : "항상 위에 두기: 꺼짐"}
                 onClick={() => setPinned(!pinned)}>{art("pin")}</button>
             )}
             {shows("expand") && (
               <button className={`mini-btn ${clearBtn}`} aria-label="큰 화면 열기" title="큰 화면 열기 (넣기와 고치기는 큰 화면에서)"
-                onClick={() => desktop()?.showMain()}>{art("expand")}</button>
+                onClick={() => { const app = desktop(); if (app) app.showMain(); else focusMain(); }}>{art("expand")}</button>
             )}
             <button className={`mini-btn ${clearBtn}`} aria-label="작은 창 닫기" title="작은 창 닫기 (큰 화면으로 돌아가기)"
-              onClick={() => desktop()?.closeMini()}>{art("close")}</button>
+              onClick={() => { const app = desktop(); if (app) app.closeMini(); else closeWebMini(); }}>{art("close")}</button>
           </div>
         </header>
         {mini.tabs.length > 1 && (
