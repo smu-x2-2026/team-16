@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const POINTS: { icon: IconName; title: string; text: string }[] = [
   { icon: "todo", title: "오늘이 한 화면에", text: "할 일, 일정, 메모, 달력, D-day를 한 화면에서 봐요. 창을 여러 개 오갈 필요가 없어요." },
   { icon: "brush", title: "내 취향대로 꾸미기", text: "분위기 다섯 가지, 배경, 캐릭터 그림, 소품, 칸 모양까지. 정해 준 모양이 아니라 내가 만든 책상이에요." },
-  { icon: "window", title: "작은 창으로 곁에", text: "컴퓨터 앱에서는 바탕화면 위에 작은 창을 띄워 두고, 다른 일을 하면서 오늘 할 일을 확인해요." },
+  { icon: "window", title: "작은 창으로 곁에", text: "다른 일을 하면서 작은 창으로 오늘 할 일을 확인해요. 컴퓨터 앱에서도, 웹(PC의 Chrome, Edge)에서도 띄울 수 있어요." },
   { icon: "save", title: "가입 없이, 내 컴퓨터에만", text: "로그인도 서버도 없어요. 적은 내용은 내 브라우저와 컴퓨터에만 있고, 파일로 내보내 보관할 수 있어요." },
 ];
 
@@ -30,8 +30,8 @@ const STEPS: { title: string; input: string; result: string; image: string; alt:
     result: "적는 대로 저장돼요. 따로 저장 단추를 누르지 않아도 돼요.", image: "/intro/memo.webp", alt: "메모 칸에 메모 한 장이 적혀 있는 모습" },
   { title: "꾸미기", input: "왼쪽 아래 ‘꾸미기’를 눌러 분위기를 고르고, 배경과 소품, 칸 모양을 바꿔요.",
     result: "화면 전체가 바로 바뀌어요. 마음에 들면 ‘내 모양’에 저장해 두고 바꿔 쓸 수 있어요.", image: "/intro/skins.webp", alt: "같은 화면을 공책, 클레이, 유리나무, 우주 분위기로 바꾼 네 가지 모습" },
-  { title: "작은 창 띄우기", input: "컴퓨터 앱에서 ‘작은 창’을 눌러요.",
-    result: "바탕화면 위에 오늘 할 일, 일정, 메모만 담은 작은 창이 떠요. 체크는 큰 화면과 바로 맞춰져요.", image: "/intro/mini.webp", alt: "바탕화면 위에 떠 있는 작은 창. 오늘 할 일이 보이는 모습" },
+  { title: "작은 창 띄우기", input: "컴퓨터 앱이나 웹(PC의 Chrome, Edge)에서 ‘작은 창’을 눌러요.",
+    result: "다른 창 위에 오늘 할 일, 일정, 메모만 담은 작은 창이 떠요. 체크는 큰 화면과 바로 맞춰져요.", image: "/intro/mini.webp", alt: "바탕화면 위에 떠 있는 작은 창. 오늘 할 일이 보이는 모습" },
 ];
 
 const FAQ: [string, string][] = [

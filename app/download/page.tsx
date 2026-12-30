@@ -104,7 +104,7 @@ export default function DownloadPage() {
         <section aria-label="안심하고 쓰기" className="rounded-[32px] bg-soft px-6 py-10 text-center">
           <h2 className="jua text-[34px] text-accent-ink min-[720px]:text-[44px]">가볍게, 안심하고</h2>
           <ul className="mt-5 flex flex-wrap justify-center gap-3">
-            {["인터넷 없이", "로그인 없이", "내 컴퓨터에만 저장"].map((t) => <li key={t} className="jua rounded-full border-2 border-accent-ink bg-surface px-6 py-2 text-[22px] text-accent-ink">{t}</li>)}
+            {["한 번 열면 인터넷 없이도", "로그인 없이", "내 컴퓨터에만 저장"].map((t) => <li key={t} className="jua rounded-full border-2 border-accent-ink bg-surface px-6 py-2 text-[22px] text-accent-ink">{t}</li>)}
           </ul>
           <p className="mt-4 text-[17px] text-muted">내가 적은 내용은 어디로도 보내지 않아요. 옮길 때는 파일로 내보내면 돼요.</p>
         </section>
